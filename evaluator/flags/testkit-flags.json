@@ -648,6 +648,54 @@
         ]
       }
     },
+    "fractional-arithmetic-weight-flag": {
+      "state": "ENABLED",
+      "variants": { "on": "on", "off": "off", "fallback": "fallback" },
+      "defaultVariant": "fallback",
+      "targeting": {
+        "fractional": [
+          {"var": "targetingKey"},
+          ["on", {"-": [{"var": "now"}, 1740000000]}],
+          ["off", {"-": [1800000000, {"var": "now"}]}]
+        ]
+      }
+    },
+    "fractional-float-weight-flag": {
+      "state": "ENABLED",
+      "variants": { "on": "on", "off": "off", "fallback": "fallback" },
+      "defaultVariant": "fallback",
+      "targeting": {
+        "fractional": [
+          {"var": "targetingKey"},
+          ["on", {"/": [{"var": "total"}, 2]}],
+          ["off", 50]
+        ]
+      }
+    },
+    "fractional-computed-negative-weight-flag": {
+      "state": "ENABLED",
+      "variants": { "one": "one", "two": "two", "fallback": "fallback" },
+      "defaultVariant": "fallback",
+      "targeting": {
+        "fractional": [
+          {"var": "targetingKey"},
+          ["one", {"-": [{"var": "a"}, {"var": "b"}]}],
+          ["two", 100]
+        ]
+      }
+    },
+    "fractional-all-computed-negative-weights-flag": {
+      "state": "ENABLED",
+      "variants": { "one": "one", "two": "two", "fallback": "fallback" },
+      "defaultVariant": "fallback",
+      "targeting": {
+        "fractional": [
+          {"var": "targetingKey"},
+          ["one", {"-": [{"var": "a"}, {"var": "b"}]}],
+          ["two", {"-": [0, {"var": "b"}]}]
+        ]
+      }
+    },
     "semver-wrong-args-flag": {
       "state": "ENABLED",
       "variants": { "true": "true", "false": "false", "fallback": "fallback" },
