@@ -407,6 +407,11 @@ Feature: TCK extension: Fractional targeting
       | -1.7976931348623157e+308   | bucket9  |
       | 2.2250738585072014e-308    | bucket11 |
       | 4.9406564584124654e-324    | bucket2  |
+      | -9223372036854775808.0     | bucket3  |
+      | 9223372036854775808.0      | bucket16 |
+      | 1e19                       | bucket14 |
+      | 18446744073709549568.0     | bucket16 |
+      | 18446744073709551616.0     | bucket15 |
 
   @fractional @fractional-v3
   Scenario Outline: Fractional operator with map key ordering
@@ -533,3 +538,66 @@ Feature: TCK extension: Fractional targeting
       | irrelevant   | String  | none  |
       | targetingKey | Integer | 12345 |
       | targetingKey | Boolean | true  |
+
+  # resolve in fractional buckets; the other @resolve scenarios are in targeting.feature
+  # the weights depend on the cohort, so the bucket is picked deterministically
+  @resolve @fractional
+  Scenario Outline: Resolve in fractional buckets
+    Given a String-flag with key "resolve-fractional-buckets-flag" and a default value "fallback"
+    And a context containing a key "cohort", with type "String" and with value "<cohort>"
+    When the flag was evaluated with details
+    Then the resolved details value should be "<variant>"
+    And the variant should be "<variant>"
+    And the reason should be "SPLIT"
+    Examples:
+      | cohort    | variant |
+      | treatment | on      |
+      | control   | off     |
+
+  @resolve @fractional @metadata
+  Scenario Outline: Resolve in fractional buckets adds the bucket details
+    Given a String-flag with key "resolve-fractional-buckets-flag" and a default value "fallback"
+    And a context containing a key "cohort", with type "String" and with value "<cohort>"
+    When the flag was evaluated with details
+    Then the resolved metadata should contain
+      | key     | metadata_type | value     |
+      | details | String        | <details> |
+    Examples:
+      | cohort    | details   |
+      | treatment | treatment |
+      | control   | holdback  |
+
+  # the shorthand form buckets by flag key and targeting key; the weights put every key in the "on" bucket
+  @resolve @fractional
+  Scenario Outline: Resolve in shorthand fractional buckets
+    Given a String-flag with key "<key>" and a default value "fallback"
+    And a context containing a targeting key with value "some-targeting-key"
+    When the flag was evaluated with details
+    Then the resolved details value should be "on"
+    And the variant should be "on"
+    And the reason should be "SPLIT"
+    Examples:
+      | key                               |
+      | resolve-fractional-shorthand-flag |
+
+    @fractional-single-entry
+    Examples:
+      | key                                  |
+      | resolve-fractional-single-entry-flag |
+
+  @resolve @fractional @metadata
+  Scenario Outline: Resolve in shorthand fractional buckets adds the bucket details
+    Given a String-flag with key "<key>" and a default value "fallback"
+    And a context containing a targeting key with value "some-targeting-key"
+    When the flag was evaluated with details
+    Then the resolved metadata should contain
+      | key     | metadata_type | value     |
+      | details | String        | <details> |
+    Examples:
+      | key                               | details   |
+      | resolve-fractional-shorthand-flag | on bucket |
+
+    @fractional-single-entry
+    Examples:
+      | key                                  | details |
+      | resolve-fractional-single-entry-flag | only    |

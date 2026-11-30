@@ -10,7 +10,8 @@ the scenarios it leaves out, and why; most of those the TCK already asks.
 
 They are written in the TCK's step vocabulary (`a stable provider`, `a context with the following
 keys:`), plus flagd-specific steps an adopter supplies as extension glue: provider options
-(`an option "<name>" of type "<type>" with value "<value>"`) and connection control. Feature tags
+(`an option "<name>" of type "<type>" with value "<value>"`), connection control, the configuration
+steps of `config.feature`, and `the flag should not be part of the event payload`. Feature tags
 name the resolvers a scenario applies to (`@rpc`, `@in-process`, `@file`), as in `gherkin/`.
 
 Java, JavaScript, Python and .NET read this directory through the `test-harness` submodule. Go

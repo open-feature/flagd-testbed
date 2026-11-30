@@ -5,6 +5,11 @@ Feature: TCK extension: flagd provider state changes
   # canonical events.feature asks in "A configuration change is signalled and applied", together
   # with the changed evaluation it leaves out.
   #
+  # "Unchanged flag is not part of the change event payload" asserts with "the flag should not be part
+  # of the event payload", the negation of the TCK's payload step, which an adopter supplies as
+  # extension glue. The TCK's "the change event handler should have been executed" replaces the
+  # testbed's "a change event was fired".
+  #
   # These chains ask what the retry grace period decides, and they ask it by sequence rather than by
   # clock: stale -> ready when the connection returns inside the grace period, stale -> error -> ready
   # when the error assertion has first waited the grace period out. The testbed timed the outage
@@ -54,3 +59,11 @@ Feature: TCK extension: flagd provider state changes
     Then the stale event handler should have been executed
     When the connection is restored
     Then the ready event handler should have been executed with no error event before it
+
+  @change-event-excludes-unchanged
+  Scenario: Unchanged flag is not part of the change event payload
+    Given a String-flag with key "unchanging-flag" and a default value "false"
+    And a change event handler
+    When the flag was modified
+    Then the change event handler should have been executed
+    And the flag should not be part of the event payload
