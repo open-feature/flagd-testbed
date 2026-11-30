@@ -81,6 +81,7 @@ Most feature files open with `@rpc @in-process @file` to indicate universal appl
 | `@fractional-v2` | Examples using the high-precision integer bucketing algorithm (`(hash * totalWeight) >> 32`) |
 | `@fractional-nested` | Scenarios testing nested fractional expressions |
 | `@string` | Scenarios testing the `string` custom operator |
+| `@jsonlogic-operators` | Scenarios testing the standard JSON Logic operators (`==`, `>`, `and`, `+`, `cat`, `in`, `missing`, and so on) with thin smoke tests |
 | `@semver` | Scenarios testing the `sem_ver` (semantic versioning) custom operator |
 | `@resolve` | Scenarios testing the terminal `resolve` custom operator (variant, reason, and rule metadata); exclude until the provider supports it |
 | `@caching` | Scenarios testing RPC response caching behaviour |
@@ -136,6 +137,7 @@ Flag definitions live in `flags/*.json`. Each file corresponds to a category of 
 | `zero-flags.json` | Falsy/zero-value variants for all types |
 | `custom-ops.json` | Custom operators: `fractional`, `sem_ver`, `string`, `resolve` |
 | `evaluator-refs.json` | Shared evaluator definitions via `$ref` |
+| `evaluator/flags/jsonlogic-operators-flags.json` | Flags for the evaluator-level standard JSON Logic operator smoke tests |
 | `changing-flag.json` | A single flag whose variant toggles (used to test real-time changes via Launchpad) |
 | `metadata-flags.json` | Flag and flag-set metadata fields |
 | `edge-case-flags.json` | Null defaults, missing variants, error conditions |
