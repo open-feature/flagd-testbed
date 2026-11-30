@@ -5,7 +5,9 @@ Feature: TCK extension: flag and flag set metadata
   # becomes the TCK's "a stable provider", and its "a metadata flagd provider" becomes "a stable
   # provider with "metadata" configuration". The scenarios a file resolver cannot serve name a
   # selector flag file and carry @metadata-provider. The @resolve ones serve rule metadata over flag
-  # set metadata; the other @resolve scenarios are in targeting.feature.
+  # set metadata; the other @resolve scenarios are in targeting.feature. The @metadata-change ones
+  # await the TCK's "the change event handler should have been executed" where the testbed said "a
+  # change event was fired".
 
   Scenario: Returns metadata
     Given a stable provider
@@ -51,6 +53,39 @@ Feature: TCK extension: flag and flag set metadata
       | flag-set-integer | Integer       | 3     |
       | flag-set-float   | Float         | 3.2   |
       | flag-set-boolean | Boolean       | false |
+
+  # /change bumps the flag set "version" and modifies metadata-change-modified-flag;
+  # metadata-change-overriding-flag overrides "version" with its own value and is never modified;
+  # metadata-change-inheriting-flag inherits "version", so its effective metadata changes
+  @metadata-provider @metadata-change @rpc
+  Scenario: Flag set metadata change reports the modified flag
+    Given an option "selector" of type "String" with value "rawflags/selector-metadata-change-flags.json"
+    And a stable provider with "metadata" configuration
+    And a String-flag with key "metadata-change-modified-flag" and a default value "foo"
+    And a change event handler
+    When the flag was modified
+    Then the change event handler should have been executed
+    And the flag should be part of the event payload
+
+  @metadata-provider @metadata-change @rpc
+  Scenario: Flag set metadata change doesn't report a flag that overrides the changed key
+    Given an option "selector" of type "String" with value "rawflags/selector-metadata-change-flags.json"
+    And a stable provider with "metadata" configuration
+    And a String-flag with key "metadata-change-overriding-flag" and a default value "foo"
+    And a change event handler
+    When the flag was modified
+    Then the change event handler should have been executed
+    And the flag should not be part of the event payload
+
+  @metadata-provider @metadata-change @rpc
+  Scenario: Flag set metadata change reports a flag that inherits the changed key
+    Given an option "selector" of type "String" with value "rawflags/selector-metadata-change-flags.json"
+    And a stable provider with "metadata" configuration
+    And a String-flag with key "metadata-change-inheriting-flag" and a default value "foo"
+    And a change event handler
+    When the flag was modified
+    Then the change event handler should have been executed
+    And the flag should be part of the event payload
 
   Scenario: Returns no metadata
     Given a Boolean-flag with key "boolean-flag" and a default value "true"
