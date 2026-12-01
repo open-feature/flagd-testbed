@@ -1,7 +1,9 @@
 {
   "bootstrap-sha": "fe68e0310fd817a8f9bc1e2559f2277fed3aed34",
   "release-type": "simple",
-  "prerelease": false,
+  "prerelease": true,
+  "prerelease-type": "beta.1",
+  "versioning": "prerelease",
   "bump-minor-pre-major": true,
   "bump-patch-for-minor-pre-major": true,
   "include-v-in-tag": true,
