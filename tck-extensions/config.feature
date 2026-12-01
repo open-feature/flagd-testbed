@@ -1,4 +1,5 @@
-Feature: Configuration Test
+@ext-config
+Feature: TCK extension: flagd provider configuration
 """markdown
   This is the official option configuration table
   | Option name           | Environment variable name      | Explanation                                                                                                     | Type & Values                | Default                       | Compatible resolver |
@@ -24,6 +25,10 @@ Feature: Configuration Test
   | contextEnricher       | -                              | sync-metadata to evaluation context mapping function                                                            | function                     | identity function             | in-process          |
   | fatalStatusCodes      | FLAGD_FATAL_STATUS_CODES       | a list of gRPC status codes, which will cause streams to give up and put the provider in a PROVIDER_FATAL state | array                        | []                            | rpc & in-process    |
 """
+
+  # Ported from gherkin/config.feature unchanged. It asks how a flagd provider reads its options and
+  # environment variables, which no TCK scenario asks: it creates no provider and reaches no backend,
+  # so every step here is flagd extension glue, worded as the testbed worded it.
 
   Scenario Outline: Default Config
     When a config was initialized
