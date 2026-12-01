@@ -154,8 +154,21 @@ Feature: Evaluator fractional operator
       | jon@company.com | red    | red      |
       | jon@company.com | green  | green    |
       | user1           | red    | blue     |
-      | jon@company.com | yellow | fallback |
-      | jon@company.com |        | fallback |
+
+  @fractional-nested @operator-errors
+  Scenario Outline: Fractional operator with nested var that is not a valid variant name returns a general error
+    # var("color") resolves to a value that is not a variant of the flag, so evaluation fails with GENERAL.
+    # SDK testkits turn this into the fallback value, which hid the error from the assertion.
+    Given an evaluator
+    And a String-flag with key "fractional-nested-var-flag" and a fallback value "fallback"
+    And a context containing a targeting key with value "jon@company.com"
+    And a context containing a key "color", with type "String" and with value "<color>"
+    When the flag was evaluated with details
+    Then the error-code should be "GENERAL"
+    Examples:
+      | color  |
+      | yellow |
+      |        |
 
   @fractional-nested
   Scenario Outline: Fractional operator with nested if expression as weight
