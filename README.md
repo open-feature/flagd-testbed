@@ -73,6 +73,17 @@ We recommend:
 
 ---
 
+## Release Lines
+
+| Branch | Line | Releases | `:latest` |
+|--------|------|----------|-----------|
+| `main` | 4.x, in beta | `v4.0.0-beta.N` pre-releases until 4.0.0 is declared stable | not moved by betas |
+| [`release/v3`](https://github.com/open-feature/flagd-testbed/tree/release/v3) | 3.x | `v3.x` releases for SDKs still on `gherkin/` | stays on the last 3.x until 4.0.0 |
+
+New scenarios go to `main`. A fix the 3.x line needs goes to `release/v3`, or is cherry-picked there.
+
+---
+
 ## Building the Docker Image
 
 The `flagd-testbed` Docker image can be built from the Dockerfile located at `flagd/Dockerfile`.
