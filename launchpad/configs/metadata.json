@@ -7,6 +7,10 @@
     {
       "uri": "rawflags/selector-resolve-metadata.json",
       "provider": "file"
+    },
+    {
+      "uri": "rawflags/selector-metadata-change-flags.json",
+      "provider": "file"
     }
   ],
   "strict-numeric-range": true
