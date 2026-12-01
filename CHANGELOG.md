@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.0.0-beta.1](https://github.com/open-feature/flagd-testbed/compare/v3.12.0...v4.0.0-beta.1) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* the flagd scenarios as Provider TCK extensions, replacing gherkin/ ([#445](https://github.com/open-feature/flagd-testbed/issues/445))
+
+### ✨ New Features
+
+* **launchpad:** make /start restore the baseline instead of restarting flagd ([#396](https://github.com/open-feature/flagd-testbed/issues/396)) ([0075eba](https://github.com/open-feature/flagd-testbed/commit/0075ebacd19e16f2873a9729761f0c54516d8c05))
+* ship the testbed assets as one Go module ([#397](https://github.com/open-feature/flagd-testbed/issues/397)) ([755a350](https://github.com/open-feature/flagd-testbed/commit/755a35048acaff62d74efa92689dbd79de8cd206))
+* the flagd scenarios as Provider TCK extensions, replacing gherkin/ ([#445](https://github.com/open-feature/flagd-testbed/issues/445)) ([8996bc7](https://github.com/open-feature/flagd-testbed/commit/8996bc71400259beb6dfda1bd29299fbf3a58397))
+
+
+### 🧹 Chore
+
+* **deps:** update actions/setup-go action to v5.6.0 ([#465](https://github.com/open-feature/flagd-testbed/issues/465)) ([05adc43](https://github.com/open-feature/flagd-testbed/commit/05adc437924104e64e0982c39ea46cef214ccaff))
+
 ## [3.12.0](https://github.com/open-feature/flagd-testbed/compare/v3.11.0...v3.12.0) (2026-12-01)
 
 
