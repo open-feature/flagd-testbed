@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0-beta.2](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.1...v4.0.0-beta.2) (2026-12-01)
+
+
+### 🐛 Bug Fixes
+
+* **tck-extensions:** finish renaming [@caching](https://github.com/caching) to [@flagd-caching](https://github.com/flagd-caching) ([#466](https://github.com/open-feature/flagd-testbed/issues/466)) ([001c9cb](https://github.com/open-feature/flagd-testbed/commit/001c9cbef7f44a3e3b560376c357054c6cd3b25f))
+
 ## [4.0.0-beta.1](https://github.com/open-feature/flagd-testbed/compare/v3.12.0...v4.0.0-beta.1) (2026-12-01)
 
 
