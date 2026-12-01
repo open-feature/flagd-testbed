@@ -81,7 +81,7 @@ Feature: TCK extension: flagd provider configuration
       | option   | type   | default |
       | selector | String | null    |
 
-    @rpc @caching
+    @rpc @flagd-caching
     Scenarios: caching
       | option       | type      | default |
       | cache        | CacheType | lru     |
@@ -186,7 +186,7 @@ Feature: TCK extension: flagd provider configuration
       | option   | type   | value    |
       | selector | String | selector |
 
-    @rpc @caching
+    @rpc @flagd-caching
     Scenarios: caching
       | option       | type      | value    |
       | cache        | CacheType | disabled |
@@ -264,7 +264,7 @@ Feature: TCK extension: flagd provider configuration
       | option   | env                   | type   | value    |
       | selector | FLAGD_SOURCE_SELECTOR | String | selector |
 
-    @rpc @caching
+    @rpc @flagd-caching
     Scenarios: Caching
       | option       | env                  | type      | value    |
       | cache        | FLAGD_CACHE          | CacheType | disabled |
@@ -366,7 +366,7 @@ Feature: TCK extension: flagd provider configuration
       | option   | env                   | type   | value    | env-value |
       | selector | FLAGD_SOURCE_SELECTOR | String | selector | sele      |
 
-    @rpc @caching
+    @rpc @flagd-caching
     Scenarios: Caching
       | option       | env                  | type      | value    | env-value |
       | cache        | FLAGD_CACHE          | CacheType | disabled | lru       |

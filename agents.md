@@ -85,7 +85,7 @@ Most feature files open with `@rpc @in-process @file` to indicate universal appl
 | `@jsonlogic-operators` | Scenarios testing the standard JSON Logic operators (`==`, `>`, `and`, `+`, `cat`, `in`, `missing`, and so on) with thin smoke tests |
 | `@semver` | Scenarios testing the `sem_ver` (semantic versioning) custom operator |
 | `@resolve` | Scenarios testing the terminal `resolve` custom operator (variant, reason, and rule metadata); exclude until the provider supports it |
-| `@caching` | Scenarios testing RPC response caching behaviour |
+| `@flagd-caching` | Scenarios testing RPC response caching behaviour; not `@caching`, which the Provider TCK reserves |
 | `@events` | Scenarios testing provider state-change event emission |
 | `@change-event-excludes-unchanged` | Scenario asserting that a change event payload lists only the flags that changed (the `unchanging-flag` must not be in it); exclude until the SDK binds the step |
 | `@metadata` | Scenarios testing flag/flag-set metadata |
