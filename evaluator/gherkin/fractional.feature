@@ -216,3 +216,71 @@ Feature: Evaluator fractional operator
     And a context containing a targeting key with value "any-user"
     When the flag was evaluated with details
     Then the resolved details value should be "two"
+
+  @fractional-nested
+  Scenario Outline: Fractional operator with weights computed by arithmetic at the edges of a rollout window
+    # linear rollout from the fractional ADR, using a context var instead of $flagd.timestamp so the result is deterministic
+    # on=now-1740000000, off=1800000000-now; before the window "on" computes negative and is clamped to 0, after the window "off" is
+    Given an evaluator
+    And a String-flag with key "fractional-arithmetic-weight-flag" and a fallback value "fallback"
+    And a context containing a targeting key with value "<targetingKey>"
+    And a context containing a key "now", with type "Integer" and with value "<now>"
+    When the flag was evaluated with details
+    Then the resolved details value should be "<value>"
+    Examples:
+      | targetingKey    | now        | value |
+      | jon@company.com | 1700000000 | off   |
+      | user1           | 1700000000 | off   |
+      | jon@company.com | 1850000000 | on    |
+      | user1           | 1850000000 | on    |
+
+  @fractional-nested @fractional-v2
+  Scenario Outline: Fractional operator with weights computed by arithmetic inside the rollout window
+    # halfway through the window both weights compute to 30000000, so the split is 50/50
+    Given an evaluator
+    And a String-flag with key "fractional-arithmetic-weight-flag" and a fallback value "fallback"
+    And a context containing a targeting key with value "<targetingKey>"
+    And a context containing a key "now", with type "Integer" and with value "1770000000"
+    When the flag was evaluated with details
+    Then the resolved details value should be "<value>"
+    Examples:
+      | targetingKey    | value |
+      | jon@company.com | on    |
+      | user1           | off   |
+
+  @fractional-nested @fractional-v2
+  Scenario Outline: Fractional operator with a weight computed by division is treated like the equivalent integer
+    # total/2 evaluates to 50 (a float in some SDKs), so this must bucket exactly like ["on", 50], ["off", 50]
+    Given an evaluator
+    And a String-flag with key "fractional-float-weight-flag" and a fallback value "fallback"
+    And a context containing a targeting key with value "<targetingKey>"
+    And a context containing a key "total", with type "Integer" and with value "100"
+    When the flag was evaluated with details
+    Then the resolved details value should be "<value>"
+    Examples:
+      | targetingKey    | value |
+      | jon@company.com | on    |
+      | user1           | off   |
+
+  @fractional-nested
+  Scenario: Fractional operator clamps a computed negative weight to zero
+    # one = 10 - 60 = -50 is treated as 0; "two" gets 100% of the weight
+    Given an evaluator
+    And a String-flag with key "fractional-computed-negative-weight-flag" and a fallback value "wrong"
+    And a context containing a targeting key with value "any-user"
+    And a context containing a key "a", with type "Integer" and with value "10"
+    And a context containing a key "b", with type "Integer" and with value "60"
+    When the flag was evaluated with details
+    Then the resolved details value should be "two"
+
+  @operator-errors @fractional-nested
+  Scenario: Fractional operator with every computed weight negative falls back to default variant
+    # one = 10 - 60 and two = 0 - 60 are both clamped to 0, so the total weight is 0
+    Given an evaluator
+    And a String-flag with key "fractional-all-computed-negative-weights-flag" and a fallback value "wrong"
+    And a context containing a targeting key with value "any-user"
+    And a context containing a key "a", with type "Integer" and with value "10"
+    And a context containing a key "b", with type "Integer" and with value "60"
+    When the flag was evaluated with details
+    Then the resolved details value should be "fallback"
+    And the reason should be "DEFAULT"
