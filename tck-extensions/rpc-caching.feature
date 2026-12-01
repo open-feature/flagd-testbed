@@ -42,7 +42,13 @@ Feature: TCK extension: Flag evaluation with caching
     And the variant should be "template"
     And the reason should be "STATIC"
     When the flag was evaluated with details
-    Then the reason should be "CACHED"
+    Then the resolved object value should contain
+      | key           | type    | value                 |
+      | showImages    | Boolean | true                  |
+      | title         | String  | Check out these pics! |
+      | imagesPerPage | Integer | 100                   |
+    And the variant should be "template"
+    And the reason should be "CACHED"
 
   Scenario: Flag change event with caching
     Given a String-flag with key "changing-flag" and a default value "false"
