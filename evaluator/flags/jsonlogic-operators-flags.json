@@ -1,0 +1,618 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "eq-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "neq-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "!=": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "gt-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            ">": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "lt-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "<": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "gte-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            ">=": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "lte-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "<=": [
+              {
+                "var": "x"
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "and-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "and": [
+              {
+                ">": [
+                  {
+                    "var": "x"
+                  },
+                  1
+                ]
+              },
+              {
+                "<": [
+                  {
+                    "var": "x"
+                  },
+                  10
+                ]
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "or-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "or": [
+              {
+                "<": [
+                  {
+                    "var": "x"
+                  },
+                  1
+                ]
+              },
+              {
+                ">": [
+                  {
+                    "var": "x"
+                  },
+                  10
+                ]
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "not-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "!": [
+              {
+                "var": "x"
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "not-not-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "!!": [
+              {
+                "var": "x"
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "add-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "+": [
+                  {
+                    "var": "x"
+                  },
+                  2
+                ]
+              },
+              5
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "sub-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "-": [
+                  {
+                    "var": "x"
+                  },
+                  1
+                ]
+              },
+              4
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "mul-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "*": [
+                  {
+                    "var": "x"
+                  },
+                  3
+                ]
+              },
+              6
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "div-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "/": [
+                  {
+                    "var": "x"
+                  },
+                  2
+                ]
+              },
+              3
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "mod-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "%": [
+                  {
+                    "var": "x"
+                  },
+                  3
+                ]
+              },
+              1
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "cat-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "cat": [
+                  {
+                    "var": "x"
+                  },
+                  "bar"
+                ]
+              },
+              "foobar"
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "substr-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "substr": [
+                  {
+                    "var": "x"
+                  },
+                  1,
+                  3
+                ]
+              },
+              "ell"
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "in-string-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              "ell",
+              {
+                "var": "x"
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "in-array-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "in": [
+              {
+                "var": "x"
+              },
+              [
+                "red",
+                "green",
+                "blue"
+              ]
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "missing-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "missing": [
+              "x"
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "missing-some-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "missing_some": [
+              1,
+              [
+                "x",
+                "y"
+              ]
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "coerce-eq-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "var": "x"
+              },
+              1
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "coerce-gt-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            ">": [
+              {
+                "var": "x"
+              },
+              1
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "coerce-truthy-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "!!": [
+              {
+                "var": "x"
+              }
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "coerce-plus-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "+": [
+                  {
+                    "var": "x"
+                  }
+                ]
+              },
+              3
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    }
+  }
+}
