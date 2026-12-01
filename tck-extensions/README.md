@@ -6,7 +6,9 @@ adopts the TCK runs these alongside the TCK's own scenarios. They replace the `g
 which 4.0 removed; it lives on in the 3.x releases cut from `release/v3`.
 
 They ask only what the TCK's canonical scenarios do not. Each file's header names its source feature,
-the scenarios it leaves out, and why; most of those the TCK already asks.
+the scenarios it leaves out, and why; most of those the TCK already asks. One source feature has no
+extension at all: `errors.feature` is the TCK's own `errors.feature` matrix, its String rows behind
+`@string-typing`, and its `ERROR` reason is asked by `reason.feature`.
 
 They are written in the TCK's step vocabulary (`a stable provider`, `a context with the following
 keys:`), plus flagd-specific steps an adopter supplies as extension glue: provider options
