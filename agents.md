@@ -23,7 +23,7 @@ SDK teams include this repo as a **git submodule**, spin up the Docker image via
 
 | Path | Description |
 |------|-------------|
-| `tck-extensions/` | Provider TCK extension `.feature` files — the primary test contracts; also a Go module |
+| `tck-extensions/` | Provider TCK extension `.feature` files — the primary test contracts; embedded by the root Go module (`testbed.go`) |
 | `evaluator/` | Evaluator testkit features and flags for flagd's in-process evaluators |
 | `flags/` | flagd flag definition JSON files backing the scenarios |
 | `flagd/` | Dockerfile and build assets for the `flagd-testbed` Docker image |

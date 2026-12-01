@@ -63,6 +63,33 @@ We recommend:
 - to utilize testcontainers for easier test setup
 - to use the version.txt within this repository to load the appropriate docker image
 
+### Go module
+
+Go suites can skip the submodule entirely: this repository is also a Go module that
+embeds the compose stack, the TCK extension scenarios, the flag definitions and the test
+root certificate.
+
+```shell
+go get github.com/open-feature/flagd-testbed/v4
+```
+
+The module has no dependencies of its own, so it does not constrain the testcontainers
+or Cucumber versions of the suite consuming it.
+
+```go
+// Compose runners need the stack on disk.
+dir := t.TempDir()
+composePath, err := testbed.Materialize(dir)
+
+// Scenarios do not - godog reads them straight from the embedded FS.
+godog.TestSuite{Options: &godog.Options{FS: testbed.TCKExtensions(), Paths: []string{"."}}}
+```
+
+The compose file defaults to the `flagd-testbed` image of the release it was taken from,
+so the assets and the image are pinned by the single `go.mod` entry, and renovate updates
+them like any other Go dependency. The module path carries the `/v4` major suffix Go
+requires from v2 on, so it changes with every major release.
+
 ---
 
 ## Release Lines
