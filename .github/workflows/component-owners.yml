@@ -1,0 +1,12 @@
+name: Component Owners
+
+on:
+  pull_request:
+
+jobs:
+  component-owners:
+    uses: open-feature/.github/.github/workflows/component-owners.yml@feat/reusable-component-owners
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
