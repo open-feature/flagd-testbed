@@ -50,6 +50,13 @@ Feature: Evaluator fractional operator
       | jon@company.com  | heads |
       | jane@company.com | tails |
 
+  Scenario: Fractional operator shorthand with an empty targeting key falls back to the default variant
+    Given a String-flag with key "fractional-flag-shorthand" and a fallback value "fallback"
+    And a context containing a targeting key with value ""
+    When the flag was evaluated with details
+    Then the resolved details value should be "draw"
+    And the reason should be "DEFAULT"
+
   Scenario Outline: Fractional operator with shared seed
     Given a String-flag with key "fractional-flag-A-shared-seed" and a fallback value "fallback"
     And a context containing a nested property with outer key "user" and inner key "name", with value "<name>"
