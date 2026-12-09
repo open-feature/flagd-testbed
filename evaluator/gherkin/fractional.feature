@@ -297,3 +297,24 @@ Feature: Evaluator fractional operator
     When the flag was evaluated with details
     Then the resolved details value should be "fallback"
     And the reason should be "DEFAULT"
+
+  @fractional-nested @missing-operand
+  Scenario: Fractional operator treats a missing operand of a computed weight as 0
+    # b is missing, so one = 10 - 0 = 10 and two = 0 - 0 = 0, exactly as with b = 0; "one" gets 100% of the weight
+    Given an evaluator
+    And a String-flag with key "fractional-all-computed-negative-weights-flag" and a fallback value "wrong"
+    And a context containing a targeting key with value "any-user"
+    And a context containing a key "a", with type "Integer" and with value "10"
+    When the flag was evaluated with details
+    Then the resolved details value should be "one"
+    And the reason should be "TARGETING_MATCH"
+
+  @operator-errors @fractional-nested @missing-operand
+  Scenario: Fractional operator with every computed weight missing its operands falls back to default variant
+    # a and b are missing, so one = 0 - 0 and two = 0 - 0; the total weight is 0
+    Given an evaluator
+    And a String-flag with key "fractional-all-computed-negative-weights-flag" and a fallback value "wrong"
+    And a context containing a targeting key with value "any-user"
+    When the flag was evaluated with details
+    Then the resolved details value should be "fallback"
+    And the reason should be "DEFAULT"

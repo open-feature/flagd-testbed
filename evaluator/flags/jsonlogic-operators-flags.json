@@ -613,6 +613,60 @@
           "no-match"
         ]
       }
+    },
+    "missing-operand-add-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "+": [
+                  {
+                    "var": "x"
+                  },
+                  2
+                ]
+              },
+              2
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
+    },
+    "missing-operand-sub-flag": {
+      "state": "ENABLED",
+      "variants": {
+        "match": "match",
+        "no-match": "no-match"
+      },
+      "defaultVariant": "no-match",
+      "targeting": {
+        "if": [
+          {
+            "==": [
+              {
+                "-": [
+                  10,
+                  {
+                    "var": "x"
+                  }
+                ]
+              },
+              10
+            ]
+          },
+          "match",
+          "no-match"
+        ]
+      }
     }
   }
 }
