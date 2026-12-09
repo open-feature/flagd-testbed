@@ -58,3 +58,17 @@ func TestTCKExtensionsAreUsableAsAnFS(t *testing.T) {
 		t.Fatal("no feature files embedded")
 	}
 }
+
+func TestEvaluatorAssetsAreUsableAsFSs(t *testing.T) {
+	features, err := fs.Glob(testbed.EvaluatorFeatures(), "*.feature")
+	if err != nil {
+		t.Fatalf("Glob: %v", err)
+	}
+	if len(features) == 0 {
+		t.Fatal("no evaluator feature files embedded")
+	}
+
+	if _, err := fs.Stat(testbed.EvaluatorFlags(), "testkit-flags.json"); err != nil {
+		t.Errorf("evaluator flags not embedded: %v", err)
+	}
+}

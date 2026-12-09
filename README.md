@@ -90,6 +90,12 @@ so the assets and the image are pinned by the single `go.mod` entry, and renovat
 them like any other Go dependency. The module path carries the `/v4` major suffix Go
 requires from v2 on, so it changes with every major release.
 
+The evaluator scenarios and flags (`evaluator/`) are embedded too, as
+`testbed.EvaluatorFeatures()` and `testbed.EvaluatorFlags()`. The Go step definitions
+that run them against a flagd-api `Evaluator` live in the flagd repository
+([`api-testkit`](https://github.com/open-feature/flagd/tree/main/api-testkit)), so
+this module still has no dependencies.
+
 ---
 
 ## Release Lines

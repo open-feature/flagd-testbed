@@ -1,6 +1,6 @@
 // Package testbed ships the flagd-testbed assets - the docker-compose stack, the
-// Provider TCK extension scenarios, the flag definitions and the test root
-// certificate - as embedded files.
+// Provider TCK extension scenarios, the flag definitions, the evaluator testkit
+// scenarios and flags, and the test root certificate - as embedded files.
 //
 // It exists so that Go test suites can depend on a released testbed through go.mod
 // instead of a git submodule, which in turn allows test frameworks built on top of
@@ -25,7 +25,7 @@ import (
 // The ssl directory is embedded file by file on purpose: custom-ca.key is only
 // needed to build the image and has no business being shipped to consumers.
 //
-//go:embed docker-compose.yaml version.txt tck-extensions/*.feature flags ssl/custom-root-cert.crt
+//go:embed docker-compose.yaml version.txt tck-extensions/*.feature flags evaluator/gherkin/*.feature evaluator/flags/*.json ssl/custom-root-cert.crt
 var assets embed.FS
 
 const (
@@ -55,6 +55,20 @@ func TCKExtensions() fs.FS {
 // or serve the definitions themselves.
 func Flags() fs.FS {
 	return sub("flags")
+}
+
+// EvaluatorFeatures returns the evaluator testkit scenarios, rooted at the
+// evaluator/gherkin directory. They test a flag evaluator directly, without a
+// provider or the testbed image; the Go step definitions are the
+// github.com/open-feature/flagd/api-testkit module.
+func EvaluatorFeatures() fs.FS {
+	return sub("evaluator/gherkin")
+}
+
+// EvaluatorFlags returns the flag definitions backing the evaluator testkit
+// scenarios, rooted at the evaluator/flags directory.
+func EvaluatorFlags() fs.FS {
+	return sub("evaluator/flags")
 }
 
 // ComposeYAML returns the raw compose file, for compose runners that accept the
