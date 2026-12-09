@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0-beta.3](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.2...v4.0.0-beta.3) (2026-12-09)
+
+
+### ✨ New Features
+
+* expose the evaluator Gherkin features and flags to Go ([#472](https://github.com/open-feature/flagd-testbed/issues/472)) ([b125a71](https://github.com/open-feature/flagd-testbed/commit/b125a71ae3b454015dd3cbca70b04482c3ec3a41))
+
 ## [4.0.0-beta.2](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.1...v4.0.0-beta.2) (2026-12-01)
 
 
