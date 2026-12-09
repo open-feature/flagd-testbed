@@ -83,6 +83,7 @@ Most feature files open with `@rpc @in-process @file` to indicate universal appl
 | `@fractional-nested` | Scenarios testing nested fractional expressions |
 | `@string` | Scenarios testing the `string` custom operator |
 | `@jsonlogic-operators` | Scenarios testing the standard JSON Logic operators (`==`, `>`, `and`, `+`, `cat`, `in`, `missing`, and so on) with thin smoke tests |
+| `@missing-operand` | Scenarios asserting that arithmetic (`+`, `-`) on a missing or null operand counts it as 0, including in computed `fractional` weights; exclude if the provider leaves this implementation-defined |
 | `@semver` | Scenarios testing the `sem_ver` (semantic versioning) custom operator |
 | `@resolve` | Scenarios testing the terminal `resolve` custom operator (variant, reason, and rule metadata); exclude until the provider supports it |
 | `@flagd-caching` | Scenarios testing RPC response caching behaviour; not `@caching`, which the Provider TCK reserves |
@@ -108,6 +109,9 @@ SDKs that do not support a feature can exclude its scenarios:
 
 # Skip the unchanged-flag change event check until supported
 -t 'not @change-event-excludes-unchanged'
+
+# Skip arithmetic on missing or null operands
+-t 'not @missing-operand'
 
 # Use only v2 fractional bucketing
 -t 'not @fractional-v1'
