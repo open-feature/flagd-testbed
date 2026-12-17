@@ -63,17 +63,49 @@ Feature: Evaluator standard JSON Logic operators
     Then the resolved details value should be "<resolved_value>"
 
     Examples:
-      | key      | type    | value | resolved_value |
-      | add-flag | Integer | 3     | match          |
-      | add-flag | Integer | 4     | no-match       |
-      | sub-flag | Integer | 5     | match          |
-      | sub-flag | Integer | 6     | no-match       |
-      | mul-flag | Integer | 2     | match          |
-      | mul-flag | Integer | 3     | no-match       |
-      | div-flag | Integer | 6     | match          |
-      | div-flag | Integer | 8     | no-match       |
-      | mod-flag | Integer | 4     | match          |
-      | mod-flag | Integer | 5     | no-match       |
+      | key                      | type    | value | resolved_value |
+      | add-flag                 | Integer | 3     | match          |
+      | add-flag                 | Integer | 4     | no-match       |
+      | sub-flag                 | Integer | 5     | match          |
+      | sub-flag                 | Integer | 6     | no-match       |
+      | mul-flag                 | Integer | 2     | match          |
+      | mul-flag                 | Integer | 3     | no-match       |
+      | div-flag                 | Integer | 6     | match          |
+      | div-flag                 | Integer | 8     | no-match       |
+      | mod-flag                 | Integer | 4     | match          |
+      | mod-flag                 | Integer | 5     | no-match       |
+      | missing-operand-add-flag | Integer | 0     | match          |
+      | missing-operand-add-flag | Integer | 1     | no-match       |
+      | missing-operand-sub-flag | Integer | 0     | match          |
+      | missing-operand-sub-flag | Integer | 1     | no-match       |
+
+  # A missing or null operand in arithmetic counts as 0, as in the JSON Logic community test suite
+  # (json-logic/.github tests/arithmetic, e.g. {"*": ["1", null]} is 0). Evaluation proceeds without an error.
+  # Exclude with -t 'not @missing-operand' if the provider leaves this implementation-defined.
+  @missing-operand
+  Scenario Outline: Arithmetic treats a missing operand as 0
+    Given a String-flag with key "<key>" and a fallback value "fallback"
+    When the flag was evaluated with details
+    Then the resolved details value should be "match"
+    And the reason should be "TARGETING_MATCH"
+
+    Examples:
+      | key                      |
+      | missing-operand-add-flag |
+      | missing-operand-sub-flag |
+
+  @missing-operand
+  Scenario Outline: Arithmetic treats a null operand as 0
+    Given a String-flag with key "<key>" and a fallback value "fallback"
+    And a context containing a key "x", with type "Object" and with value "null"
+    When the flag was evaluated with details
+    Then the resolved details value should be "match"
+    And the reason should be "TARGETING_MATCH"
+
+    Examples:
+      | key                      |
+      | missing-operand-add-flag |
+      | missing-operand-sub-flag |
 
   Scenario Outline: String and array operators
     Given a String-flag with key "<key>" and a fallback value "fallback"
