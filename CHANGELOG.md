@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.13.0](https://github.com/open-feature/flagd-testbed/compare/v3.12.0...v3.13.0) (2026-12-24)
+
+
+### ✨ New Features
+
+* run the testbed on flagd v0.20.0 ([#477](https://github.com/open-feature/flagd-testbed/issues/477)) ([52719cf](https://github.com/open-feature/flagd-testbed/commit/52719cf40a25b10b50a43781c116d1b04acaf769))
+
 ## [3.12.0](https://github.com/open-feature/flagd-testbed/compare/v3.11.0...v3.12.0) (2026-12-01)
 
 
