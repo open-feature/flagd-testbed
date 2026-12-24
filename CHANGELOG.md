@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.0.0-beta.4](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.3...v4.0.0-beta.4) (2026-12-24)
+
+
+### ✨ New Features
+
+* **evaluator:** cover fractional shorthand with an empty targeting key ([#470](https://github.com/open-feature/flagd-testbed/issues/470)) ([77aa1ee](https://github.com/open-feature/flagd-testbed/commit/77aa1eebb6e6baa7c2499b36e803d84135b896ad))
+* run the testbed on flagd v0.20.0 ([#478](https://github.com/open-feature/flagd-testbed/issues/478)) ([f2aa717](https://github.com/open-feature/flagd-testbed/commit/f2aa71721f3d2137f595c77f8bb72aeb54acecf1))
+
 ## [4.0.0-beta.3](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.2...v4.0.0-beta.3) (2026-12-09)
 
 
