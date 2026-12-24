@@ -1,5 +1,24 @@
 # Changelog
 
+## [4.0.0-beta.4](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.3...v4.0.0-beta.4) (2026-12-24)
+
+
+### `resolve` targeting operator
+
+This release adds support for `resolve`, a terminal targeting operator: wherever a rule would return a variant name, it can return `resolve` instead, ending evaluation with that variant plus a custom reason and metadata ([ADR](https://github.com/open-feature/flagd/blob/main/docs/architecture-decisions/targeting-variant-metadata.md)).
+
+Currently every rule-driven result reports `TARGETING_MATCH`, so consumers can't tell which branch of a rule fired, or why. With `resolve`, each branch can say so, e.g. reason `BETA_TESTER` with `details: "internal beta list"`.
+
+> [!IMPORTANT]
+> Upgrade flagd and all in-process providers before using `resolve` in flag configurations. Older versions don't support it, and fail to evaluate flags that use it.
+
+See [flagd/#2090](https://github.com/open-feature/flagd/issues/2090) for the supported versions.
+
+### ✨ New Features
+
+* **evaluator:** cover fractional shorthand with an empty targeting key ([#470](https://github.com/open-feature/flagd-testbed/issues/470)) ([77aa1ee](https://github.com/open-feature/flagd-testbed/commit/77aa1eebb6e6baa7c2499b36e803d84135b896ad))
+* run the testbed on flagd v0.20.0 ([#478](https://github.com/open-feature/flagd-testbed/issues/478)) ([f2aa717](https://github.com/open-feature/flagd-testbed/commit/f2aa71721f3d2137f595c77f8bb72aeb54acecf1))
+
 ## [4.0.0-beta.3](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.2...v4.0.0-beta.3) (2026-12-09)
 
 
