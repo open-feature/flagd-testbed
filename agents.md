@@ -91,6 +91,7 @@ Most feature files open with `@rpc @in-process @file` to indicate universal appl
 | `@metadata` | Scenarios testing flag/flag-set metadata |
 | `@metadata-change` | Change events when flag-set metadata and flags change together |
 | `@contextEnrichment` | Scenarios testing server-side context enrichment |
+| `@type-mismatch` | Evaluator scenarios requesting a flag through the wrong type accessor; expect `TYPE_MISMATCH`, never a coerced value |
 
 ### Opt-out Pattern
 
