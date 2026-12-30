@@ -29,7 +29,7 @@ RUN openssl req -new -key server-key.pem -out server.csr -subj "/CN=localhost" \
    && openssl x509 -req -in server.csr -CA custom-root-cert.crt -CAkey custom-ca.key -CAcreateserial -out server-cert.pem -days 365 -sha256 \
       -copy_extensions copy
 
-FROM busybox:1.38@sha256:dc2d74b28e4cf8984fa52af1f39bc7c3d9c73760b41a74d629f5d11b1ab28616 AS testbed
+FROM busybox:1.38@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5 AS testbed
 
 COPY --from=flagd /flagd-build /flagd
 COPY --from=builder /app/launchpad /launchpad
