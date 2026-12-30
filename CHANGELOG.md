@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.13.1](https://github.com/open-feature/flagd-testbed/compare/v3.13.0...v3.13.1) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **launchpad:** do not lose a flag update listener in /change ([#484](https://github.com/open-feature/flagd-testbed/issues/484)) ([a780891](https://github.com/open-feature/flagd-testbed/commit/a780891aba619e869919fb102724d738dc75a9aa))
+
 ## [3.13.0](https://github.com/open-feature/flagd-testbed/compare/v3.12.0...v3.13.0) (2026-12-24)
 
 
