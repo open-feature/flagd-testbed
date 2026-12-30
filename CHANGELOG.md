@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.0.0-beta.5](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.4...v4.0.0-beta.5) (2026-12-30)
+
+
+### 🐛 Bug Fixes
+
+* **launchpad:** do not lose a flag update listener in /change ([#483](https://github.com/open-feature/flagd-testbed/issues/483)) ([b709dfe](https://github.com/open-feature/flagd-testbed/commit/b709dfe26846fe34b8d4bc1a49a80a765c09838c))
+
+
+### 🧹 Chore
+
+* **deps:** update googleapis/release-please-action action to v5.0.4 ([#475](https://github.com/open-feature/flagd-testbed/issues/475)) ([b32a56f](https://github.com/open-feature/flagd-testbed/commit/b32a56f1b9dae30892894e31ca6bdddcd40f7310))
+
 ## [4.0.0-beta.4](https://github.com/open-feature/flagd-testbed/compare/v4.0.0-beta.3...v4.0.0-beta.4) (2026-12-24)
 
 
