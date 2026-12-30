@@ -34,6 +34,7 @@ const (
 var (
 	fileLock                  sync.Mutex // lock for file operations
 	changeLock                sync.Mutex // lock for change requests (so that multiple requests don't overlap)
+	listenersLock             sync.Mutex // lock for changeFlagUpdateListeners
 	watcher                   *fsnotify.Watcher
 	changeFlagUpdateListeners []*sync.WaitGroup
 )
@@ -190,7 +191,7 @@ func writeAndWaitForUpdate(configFile string, updatedData []byte) error {
 	// wait for the filewatcher to register an update and write the new json file
 	flagUpdateWait := sync.WaitGroup{}
 	flagUpdateWait.Add(1)
-	changeFlagUpdateListeners = append(changeFlagUpdateListeners, &flagUpdateWait)
+	addFlagUpdateListener(&flagUpdateWait)
 
 	fmt.Println("Waiting for flag update...")
 
@@ -213,6 +214,27 @@ func writeAndWaitForUpdate(configFile string, updatedData []byte) error {
 	return nil
 }
 
+func addFlagUpdateListener(listener *sync.WaitGroup) {
+	listenersLock.Lock()
+	defer listenersLock.Unlock()
+
+	changeFlagUpdateListeners = append(changeFlagUpdateListeners, listener)
+}
+
+// signalFlagUpdateListeners releases everyone waiting for a flag update. The
+// list is taken over before anyone is released, so that a listener added by a
+// released writer's next write is kept for the next signal.
+func signalFlagUpdateListeners() {
+	listenersLock.Lock()
+	listeners := changeFlagUpdateListeners
+	changeFlagUpdateListeners = nil
+	listenersLock.Unlock()
+
+	for _, v := range listeners {
+		v.Done()
+	}
+}
+
 func RestartFileWatcher() error {
 	fileLock.Lock()
 	// grab old watcher while holding lock
@@ -225,7 +247,9 @@ func RestartFileWatcher() error {
 		fileLock.Unlock()
 		return fmt.Errorf("failed to create file watcher: %v", err)
 	}
-	changeFlagUpdateListeners = []*sync.WaitGroup{}
+	listenersLock.Lock()
+	changeFlagUpdateListeners = nil
+	listenersLock.Unlock()
 	fileLock.Unlock()
 
 	if oldWatcher != nil {
@@ -247,10 +271,7 @@ func RestartFileWatcher() error {
 						continue
 					}
 					if strings.HasSuffix(event.Name, "changing-flag.json") || strings.HasSuffix(event.Name, "metadata-change-flags.json") {
-						for _, v := range changeFlagUpdateListeners {
-							v.Done()
-						}
-						changeFlagUpdateListeners = nil
+						signalFlagUpdateListeners()
 					}
 				}
 			case err, ok := <-watcher.Errors:
