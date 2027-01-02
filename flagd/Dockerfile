@@ -18,7 +18,7 @@ COPY launchpad/ ./
 RUN GOARCH=${TARGETARCH:-$(go env GOARCH)} go build -o launchpad main.go
 
 
-FROM alpine/openssl AS certs
+FROM alpine/openssl@sha256:c8bfb794b7054fde06ebe78d0ae996fbaad09f9288e8ee503e35445b735a2f85 AS certs
 
 # Copy the server and CA certificates
 COPY ssl/* ./
